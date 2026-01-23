@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFB7CE",
+                        "soft-pink": "#FFF0F3",
+                        "kawaii-cream": "#FFFDF5",
+                        "kawaii-text": "#7C5C52",
+                        "accent-pink": "#FF8EAD",
+                        "pastel-blue": "#E3F2FD",
+                        "pastel-green": "#E8F5E9",
+                        "pastel-yellow": "#FFFDE7",
+                        "pastel-purple": "#F3E5F5"
+                    },
+                    fontFamily: {
+                        "display": ["Quicksand", "sans-serif"],
+                        "bubbly": ["Gaegu", "cursive"]
+                    }
+                },
+            },
+        }
+    </script>
+<title>MealMemory Settings</title>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .scalloped-border {
+                mask-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 50C100 56.9 94.4 62.5 94.4 69.4C94.4 76.3 100 81.9 97.4 88.1C94.8 94.3 87.5 94.8 81.9 97.4C76.3 100 70.7 94.4 63.8 94.4C56.9 94.4 51.3 100 44.4 100C37.5 100 31.9 94.4 25 94.4C18.1 94.4 12.5 100 6.6 97.4C0.7 94.8 5.2 87.5 2.6 81.9C0 76.3 5.6 70.7 5.6 63.8C5.6 56.9 0 51.3 0 44.4C0 37.5 5.6 31.9 5.6 25C5.6 18.1 0 12.5 2.6 6.6C5.2 0.7 12.5 5.2 18.1 2.6C23.7 0 29.3 5.6 36.2 5.6C43.1 5.6 48.7 0 55.6 0C62.5 0 68.1 5.6 75 5.6C81.9 5.6 87.5 0 93.4 2.6C99.3 5.2 94.8 12.5 97.4 18.1C100 23.7 94.4 29.3 94.4 36.2C94.4 43.1 100 48.7 100 55.6V50Z' fill='black'/%3E%3C/svg%3E");
+                -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 50C100 56.9 94.4 62.5 94.4 69.4C94.4 76.3 100 81.9 97.4 88.1C94.8 94.3 87.5 94.8 81.9 97.4C76.3 100 70.7 94.4 63.8 94.4C56.9 94.4 51.3 100 44.4 100C37.5 100 31.9 94.4 25 94.4C18.1 94.4 12.5 100 6.6 97.4C0.7 94.8 5.2 87.5 2.6 81.9C0 76.3 5.6 70.7 5.6 63.8C5.6 56.9 0 51.3 0 44.4C0 37.5 5.6 31.9 5.6 25C5.6 18.1 0 12.5 2.6 6.6C5.2 0.7 12.5 5.2 18.1 2.6C23.7 0 29.3 5.6 36.2 5.6C43.1 5.6 48.7 0 55.6 0C62.5 0 68.1 5.6 75 5.6C81.9 5.6 87.5 0 93.4 2.6C99.3 5.2 94.8 12.5 97.4 18.1C100 23.7 94.4 29.3 94.4 36.2C94.4 43.1 100 48.7 100 55.6V50Z' fill='black'/%3E%3C/svg%3E");
+                mask-size: contain;
+                -webkit-mask-size: contain;
+                mask-repeat: no-repeat;
+                -webkit-mask-repeat: no-repeat;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-kawaii-cream font-display text-kawaii-text min-h-screen pb-24">
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-20 border-b border-pink-50">
+<div class="flex items-center p-4 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center bg-pastel-blue rounded-full">
+<span class="material-symbols-outlined text-white">menu</span>
+</div>
+<div class="flex flex-col items-center">
+<h1 class="text-[#FF7480] text-2xl font-handwriting font-bold leading-none tracking-tight">MealMemory</h1>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-pink-300">Family Scrapbook</span>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-secondary/30">
+<span class="material-symbols-outlined text-[#FF9AA2]">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<section class="pt-6 pb-6 px-6 flex flex-col items-center gap-4 relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="relative">
+<div class="w-28 h-28 bg-white p-1 scalloped-border shadow-sm">
+<div class="w-full h-full scalloped-border overflow-hidden bg-primary/30">
+<img alt="Family Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDONdBq4Ovrf06BEQY0sFLVDYzOyQN-rW1QPavdz4slbZek3k2vgIEJCzPpnDQKT1ALfBlA33VhDAJkKAV7Or7ZLEjumOWyLZjg9dNGwUQfBCO31gimGObYEB1uRS1LqOBCmhm3kYHJrm7bxDbuoKs2Bj-F0-PMk2q5lcTmQorWQvAicJfD01srSBJBcwaT-PAGjRmrWlwSvGCUr5BqJuRVEGemBtVE_FA8iHOYmatUVSL5KnmLkHU5Z8EmwNpKW4PgI-I_4T5QCcE"/>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-1 -right-1 text-accent-pink bg-white rounded-full p-1 text-xl shadow-sm fill-[1]">favorite</span>
+</div>
+<div class="text-center">
+<h1 class="font-bubbly text-4xl text-accent-pink font-bold">Sweet Home</h1>
+<p class="text-sm font-medium opacity-60">Est. since May 2023</p>
+</div>
+</section>
+<main class="px-5 space-y-4">
+<div class="bg-white rounded-[32px] p-5 shadow-sm border-2 border-soft-pink">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-pastel-yellow p-2 rounded-2xl">
+<span class="material-symbols-outlined text-orange-400 font-bold">group</span>
+</div>
+<h3 class="font-bold text-lg">Family Members</h3>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-primary overflow-hidden p-0.5">
+<img alt="Dad" class="w-full h-full bg-blue-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtWLrOTyk6LFEvoeTxmDKffxx1jimPNrhAo__uBVBpaljGliMOKXesBo88Hm_HX8-zpM7hsBVgV-NPof9vx7LiTKCv_njuPWPpfb-778sRZV1YaFPhBvpc-AOlCwzkhBEY_qFDek2XdMqJ2_HJXl6aAYjJYb4gmuEf4Ad75mhXBmZekZUv0PQods6vhP0mydzeZVRIPyonvU0DeDMcUJq8XYSL0YuXXnGH1aXmgUuokAX8S8yBIWOpIPuMsJ4GsJ29fPJnWmLAWUk"/>
+</div>
+<span class="text-xs font-bold">Dad</span>
+</div>
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-primary overflow-hidden p-0.5">
+<img alt="Mom" class="w-full h-full bg-pink-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWHZdBqDVFiIE8Kj_XgB-jtD7pRq69SDl4sw0YyYae_qatVg5AZpDNXa9WDgKHl2xBfOF8xG_QmpooT2R7zcUwpid6tNrgvgnRW7yef9B6wpjK2PdM0VgCPORNV50bEqEnr4lcP-_jApRb3jWewg7TOkZIG0iYPUwDMTUb3fPMSc8g5uWDtN3X9PrUh4ld0AIrQCBMs3B2R7QGEOxbRU4OJ1gnWE_IR7xWONx5DQ0hYqQ9m8ly5qd4tw1EeHuFhVGnRuBsTYvOsaw"/>
+</div>
+<span class="text-xs font-bold">Mom</span>
+</div>
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-primary overflow-hidden p-0.5">
+<img alt="Leo" class="w-full h-full bg-green-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOFdWAZRT9PA_C07oRLx29Bl8NxZdS1WG9uQHZb9LhtFIz6Pf7Oax8T-05a1k4gICXvTZ8OslNqqhbWeNCF8xyoLzhO8XYFJLxNcMj-fSWQJaVehmwGaH7UVhXAI4SNFK_USAUpkYU32O2_M_UTy_vpsffavvivTitZtsmGihsZDgWUI2Cd2tBDKxLMoHchVHxRx2Jm86bAxeoCqk9UJZDxD87aZTIQcKQuH9RiSzeSD7-25Bk2WHkRvIz8Ey_5TUKesT2aIwct7w"/>
+</div>
+<span class="text-xs font-bold">Leo</span>
+</div>
+<div class="flex flex-col items-center gap-1 shrink-0">
+<button class="w-14 h-14 rounded-full border-2 border-dashed border-primary/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+<span class="text-xs font-bold opacity-40">Add</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-[32px] p-5 shadow-sm border-2 border-soft-pink">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-pastel-blue p-2 rounded-2xl">
+<span class="material-symbols-outlined text-blue-400 font-bold">palette</span>
+</div>
+<h3 class="font-bold text-lg">App Style</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-kawaii-cream/50 rounded-2xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-pink">font_download</span>
+<span class="font-semibold">Bubbly Fonts</span>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-kawaii-cream/50 rounded-2xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-pink">dark_mode</span>
+<span class="font-semibold">Soft Dark Mode</span>
+</div>
+<div class="w-12 h-6 bg-slate-200 rounded-full relative">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-[32px] p-5 shadow-sm border-2 border-soft-pink">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-pastel-purple p-2 rounded-2xl">
+<span class="material-symbols-outlined text-purple-400 font-bold">lock</span>
+</div>
+<h3 class="font-bold text-lg">Privacy</h3>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 px-3 py-2">
+<span class="material-symbols-outlined text-kawaii-text/40">visibility_off</span>
+<span class="font-semibold flex-grow">Secret Diary Mode</span>
+<span class="material-symbols-outlined text-kawaii-text/30">chevron_right</span>
+</div>
+<div class="h-[1px] bg-soft-pink w-full"></div>
+<div class="flex items-center gap-3 px-3 py-2">
+<span class="material-symbols-outlined text-kawaii-text/40">share</span>
+<span class="font-semibold flex-grow">Shared Albums</span>
+<span class="material-symbols-outlined text-kawaii-text/30">chevron_right</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-accent-pink font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">logout</span>
+            Sign Out from Sweet Home
+        </button>
+</main>
+<div class="fixed bottom-28 right-6 z-30">
+<button class="flex items-center justify-center rounded-full h-14 w-14 bg-primary text-white shadow-[0_4px_15px_rgba(255,154,162,0.4)] border-4 border-white hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl font-bold">add</span>
+</button>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 flex border-t border-pink-50 bg-white/95 backdrop-blur-md px-2 pb-8 pt-3 z-20">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<p class="text-xs font-bold font-handwriting">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">photo_library</span>
+<p class="text-xs font-bold font-handwriting">Gallery</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">add_circle</span>
+<p class="text-xs font-bold font-handwriting">Add</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">category</span>
+<p class="text-xs font-bold font-handwriting">Category</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">military_tech</span>
+<p class="text-xs font-bold font-handwriting">Ranking</p>
+</a>
+</nav>
+<div class="fixed top-20 left-10 pointer-events-none opacity-40">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+</div>
+<div class="fixed top-40 right-8 pointer-events-none opacity-40">
+<span class="material-symbols-outlined text-accent-pink text-lg">favorite</span>
+</div>
+<div class="fixed bottom-32 left-8 pointer-events-none opacity-40">
+<span class="material-symbols-outlined text-accent-pink text-lg">favorite</span>
+</div>
+
+</body></html>

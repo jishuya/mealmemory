@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recipe Details - MealMemory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#FF8DA1",
+                "accent": "#FFB7B2",
+                "background-light": "#FFF9F5",
+                "background-dark": "#2D1B1E",
+                "bubble-light": "#FFF0F3",
+                "bubble-dark": "#4A2C30",
+              },
+              fontFamily: {
+                "display": ["Fredoka", "sans-serif"],
+                "body": ["Quicksand", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.75rem", "lg": "1.25rem", "xl": "2rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .scalloped-edge {
+                mask-image: radial-gradient(circle at 10px 0, transparent 10px, white 0);
+                mask-size: 20px 100%;
+            }
+            .scalloped-top {
+                background-image: radial-gradient(circle at 10px 0px, transparent 10px, white 10px);
+                background-size: 20px 20px;
+                background-repeat: repeat-x;
+                height: 10px;
+                width: 100%;
+                position: absolute;
+                top: -10px;
+            }
+            .speech-bubble {
+                position: relative;
+                border-radius: 1.5rem;
+            }
+            .speech-bubble::after {
+                content: '';
+                position: absolute;
+                left: -8px;
+                top: 15px;
+                width: 0;
+                height: 0;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                border-right: 12px solid currentColor;
+                filter: brightness(1);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-body text-[#4A3A2D] dark:text-[#FDE2E4]">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden max-w-[480px] mx-auto shadow-2xl bg-background-light dark:bg-background-dark pb-24">
+<div class="fixed top-0 z-30 w-full max-w-[480px] flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 justify-between border-b border-pink-100 dark:border-pink-900/30">
+<div class="text-primary flex size-10 items-center justify-center rounded-full bg-pink-50 dark:bg-pink-900/20" data-icon="ArrowLeft">
+<span class="material-symbols-outlined font-bold">arrow_back_ios_new</span>
+</div>
+<h2 class="text-primary font-display text-xl font-bold tracking-tight flex-1 text-center">Meal Memory</h2>
+<div class="flex gap-3 items-center justify-end">
+<div class="bg-pink-50 dark:bg-pink-900/20 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl cursor-pointer">edit</span>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-xl cursor-pointer">delete</span>
+</div>
+</div>
+</div>
+<div class="relative w-full h-[320px] mt-0 overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Close up of steaming beef stew in a ceramic bowl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAYSgqWCHT7uQ7Acgn0BLHbzUpk3EgL84E2MMTQzHkDnyfEmZ1Rt2mWw6RmxIZHQjDdF8OiDAv0-ebASadcteQ28Yb9B8VYIoO52qgg2FkXqzL643VCcq0LDBbuZlWr2V1sTFERmjIEgtAY-6yfhulGjQqR0sOXR3tUTyiDBXzL3sk7TTwYkfn0R1yQ5EU1jnIeJD6brskbUTs4d8mwRtWFt_7WSOsbKQCRsGSInM3_UX749B-lXT41nJrLZuTK_KG_iraw9WaYTIU");'>
+<div class="absolute inset-0 bg-gradient-to-t from-background-light/40 to-transparent"></div>
+</div>
+<span class="material-symbols-outlined absolute top-20 left-6 text-white/60 text-3xl animate-bounce">favorite</span>
+<span class="material-symbols-outlined absolute top-24 right-10 text-white/40 text-4xl">colors_spark</span>
+</div>
+<div class="relative z-10 px-4 -mt-16">
+<div class="bg-white dark:bg-[#3D2529] rounded-t-[2.5rem] rounded-b-xl shadow-xl p-8 relative">
+<div class="absolute -top-[10px] left-0 right-0 flex justify-center space-x-0 overflow-hidden">
+<div class="flex">
+<script>
+                        // Visual helper for scallop effect
+                        document.write('<div class="flex">');
+                        for(let i=0; i<25; i++) {
+                            document.write('<div class="w-5 h-5 bg-white dark:bg-[#3D2529] rounded-full -mt-2.5"></div>');
+                        }
+                        document.write('</div>');
+                    </script>
+</div>
+</div>
+<div class="flex flex-col items-center text-center mb-6">
+<div class="bg-pink-100 dark:bg-pink-900/40 px-3 py-1 rounded-full mb-3">
+<span class="text-primary font-bold text-xs tracking-widest uppercase">Family Classic</span>
+</div>
+<h1 class="font-display text-3xl text-[#2D1B1E] dark:text-white font-bold leading-tight">Grandma's Secret Beef Stew</h1>
+<div class="flex items-center gap-1 mt-2 text-primary">
+<span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-4 border-y-2 border-dashed border-pink-100 dark:border-pink-900/30">
+<div class="flex flex-col items-center border-r-2 border-dashed border-pink-100 dark:border-pink-900/30">
+<span class="material-symbols-outlined text-primary text-xl mb-1">timer</span>
+<span class="text-[10px] font-bold uppercase text-gray-400">Prep</span>
+<span class="text-sm font-bold">20m</span>
+</div>
+<div class="flex flex-col items-center border-r-2 border-dashed border-pink-100 dark:border-pink-900/30">
+<span class="material-symbols-outlined text-primary text-xl mb-1">cooking</span>
+<span class="text-[10px] font-bold uppercase text-gray-400">Cook</span>
+<span class="text-sm font-bold">3h</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-xl mb-1">groups</span>
+<span class="text-[10px] font-bold uppercase text-gray-400">Serves</span>
+<span class="text-sm font-bold">6</span>
+</div>
+</div>
+<div class="mt-8">
+<div class="flex items-center justify-center gap-2 mb-6">
+<div class="h-[2px] flex-1 bg-gradient-to-r from-transparent to-pink-200"></div>
+<h3 class="font-display text-[#2D1B1E] dark:text-white text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+                        Ingredients
+                    </h3>
+<div class="h-[2px] flex-1 bg-gradient-to-l from-transparent to-pink-200"></div>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center gap-3 group">
+<span class="material-symbols-outlined text-primary text-lg transition-transform group-hover:scale-125">favorite</span>
+<span class="text-sm font-medium">2 lbs Beef chuck, cut into chunks</span>
+</div>
+<div class="flex items-center gap-3 group">
+<span class="material-symbols-outlined text-orange-400 text-lg transition-transform group-hover:rotate-12">nutrition</span>
+<span class="text-sm font-medium">4 Large carrots, thickly sliced</span>
+</div>
+<div class="flex items-center gap-3 group">
+<span class="material-symbols-outlined text-primary text-lg">favorite</span>
+<span class="text-sm font-medium">1 lb Baby potatoes, halved</span>
+</div>
+<div class="flex items-center gap-3 group">
+<span class="material-symbols-outlined text-primary text-lg">favorite</span>
+<span class="text-sm font-medium">1 quart Beef bone broth</span>
+</div>
+</div>
+</div>
+<div class="mt-10">
+<div class="flex items-center justify-center gap-2 mb-6">
+<div class="h-[2px] flex-1 bg-gradient-to-r from-transparent to-pink-200"></div>
+<h3 class="font-display text-[#2D1B1E] dark:text-white text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+                        Steps
+                    </h3>
+<div class="h-[2px] flex-1 bg-gradient-to-l from-transparent to-pink-200"></div>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-pink-400 text-white font-display font-bold flex items-center justify-center text-sm shadow-md">1</div>
+<div>
+<h4 class="font-bold text-sm mb-1 text-primary">Sear the Beef</h4>
+<p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">Season beef with salt and pepper. Sear in a large pot until browned on all sides.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-pink-300 text-white font-display font-bold flex items-center justify-center text-sm shadow-md">2</div>
+<div>
+<h4 class="font-bold text-sm mb-1 text-primary">Sauté Aromatics</h4>
+<p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">Add onions and garlic. Cook until soft and fragrant, scraping up those yummy bits.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 size-8 rounded-full bg-pink-200 text-white font-display font-bold flex items-center justify-center text-sm shadow-md">3</div>
+<div>
+<h4 class="font-bold text-sm mb-1 text-primary">Slow Simmer</h4>
+<p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">Return beef to pot. Add broth and veggies. Simmer on low for 3 hours.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-12">
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="font-display text-[#2D1B1E] dark:text-white text-xl font-bold">Family Love</h3>
+<div class="flex items-center gap-1 bg-white/50 dark:bg-white/5 px-3 py-1 rounded-full">
+<span class="font-bold text-primary text-sm">4.8</span>
+<span class="material-symbols-outlined text-primary text-sm fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4 items-start">
+<div class="size-12 shrink-0 rounded-2xl bg-cover bg-center ring-4 ring-white dark:ring-[#3D2529] shadow-sm rotate-[-3deg]" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1cDao0MvHHwLSZXIYpYCv7wl0sdHPq8Y6Vn_BZuiKXbbVZpCsH3hwbEBeon_MKwNW-bByeKHUsyWa2eSaoX3RiWeJJVpazaw0DVgoVNf8Y1btbslSuxcKdmALbupg3nGu5-8Kr9Ne0I8jrfXDfeBQb8KqONPoxFsQfaH4rs4jE7TW8uObV5-NRwsRlw5cKjtbb6V85MAxfNwFFrw1adVzHUeLA8DKzM7BFTBfORPUDDQUJNCTuibTgCrVB5XcbZj2GYF_gU91-1U");'></div>
+<div class="flex-1">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-display font-bold text-sm">Dad</span>
+<span class="text-[10px] text-gray-400 font-bold">2d ago</span>
+</div>
+<div class="speech-bubble bg-bubble-light dark:bg-bubble-dark text-[#4A3A2D] dark:text-[#FDE2E4] p-4 text-sm shadow-sm">
+                            "Best stew ever! The meat just melts in your mouth. Perfect for a rainy Sunday."
+                            <div class="flex mt-2 text-primary gap-0.5">
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="size-12 shrink-0 rounded-2xl bg-cover bg-center ring-4 ring-white dark:ring-[#3D2529] shadow-sm rotate-[3deg]" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBk0Ws3dhVwM7t-zepyiDWYjvnApuc9oJkFGmw6CSZvCk5qmCroxywSlysjDOoODJCmN4U1NhKXHQCN8p5m6N0e40aPY71dPIOcmfmNZOSIghJT4KRPuJzo7I8szvCo4YOQ_zwiRQA1PVVHEzKnFpdZwDnOAD3y-NPdZrHza8B07ym2TgHOQjBB38Aa0O3w8GH01Iahk3szeKgLXLKG1p4sAa8miYm61gtVZVIFfspdXJ5csBhDfUNMXNMsMyMTXEfe4ASYR9j18I");'></div>
+<div class="flex-1">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-display font-bold text-sm">Sarah</span>
+<span class="text-[10px] text-gray-400 font-bold">Last month</span>
+</div>
+<div class="speech-bubble bg-pink-50 dark:bg-pink-900/10 text-[#4A3A2D] dark:text-[#FDE2E4] p-4 text-sm shadow-sm">
+                            "A bit too much salt for me, but everyone else loved it. Classic Grandma recipe."
+                            <div class="flex mt-2 text-primary gap-0.5">
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-[12px] fill-1" style="font-variation-settings: 'FILL' 1">favorite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-4 bg-white dark:bg-[#3D2529] text-primary border-2 border-dashed border-primary font-display font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-pink-50 dark:hover:bg-pink-900/10 transition-colors">
+<span class="material-symbols-outlined text-lg">add_reaction</span>
+                Add Your Love
+            </button>
+</div>
+</div>
+<div class="fixed bottom-0 w-full max-w-[480px] p-4 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/90 pt-8 pointer-events-none z-20">
+<button class="pointer-events-auto w-full py-4 bg-primary text-white font-display font-bold text-lg rounded-2xl shadow-[0_10px_20px_-5px_rgba(255,141,161,0.5)] flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">restaurant</span>
+            Let's Cook!
+        </button>
+</div>
+</div>
+
+</body></html>

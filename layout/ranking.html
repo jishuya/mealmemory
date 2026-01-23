@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Adorable Meal Rankings - MealMemory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF8FB1",
+                        "secondary": "#B5EAEA",
+                        "accent": "#FDF6EC",
+                        "kawaii-pink": "#FFC0CB",
+                        "kawaii-yellow": "#FFEEAD",
+                        "kawaii-blue": "#B9E9FF",
+                        "kawaii-purple": "#D0BFFF",
+                        "background-light": "#FFF9FB",
+                    },
+                    fontFamily: {
+                        "display": ["Fredoka", "sans-serif"],
+                        "body": ["Quicksand", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: "Quicksand", sans-serif;
+            }
+            h1, h2, h3, h4 {
+                font-family: "Fredoka", sans-serif;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confetti-bg {
+            background-color: #FFF9FB;
+            background-image: radial-gradient(#FF8FB1 2px, transparent 2px), radial-gradient(#B5EAEA 2px, transparent 2px), radial-gradient(#FFEEAD 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px, 10px 10px;
+        }
+        .bubbly-shadow {
+            box-shadow: 0 8px 0px rgba(255, 143, 177, 0.2);
+        }
+        .podium-gradient-1 { background: linear-gradient(180deg, #FFD93D 0%, #FFB100 100%); }
+        .podium-gradient-2 { background: linear-gradient(180deg, #E2E2E2 0%, #BDBDBD 100%); }
+        .podium-gradient-3 { background: linear-gradient(180deg, #FFAB76 0%, #E38B29 100%); }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light min-h-screen font-body">
+<div class="relative flex h-auto min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light group/design-root overflow-x-hidden shadow-2xl confetti-bg">
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-20 border-b border-pink-50">
+<div class="flex items-center p-4 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center bg-pastel-blue rounded-full">
+<span class="material-symbols-outlined text-white">menu</span>
+</div>
+<div class="flex flex-col items-center">
+<h1 class="text-[#FF7480] text-2xl font-handwriting font-bold leading-none tracking-tight">MealMemory</h1>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-pink-300">Family Scrapbook</span>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-secondary/30">
+<span class="material-symbols-outlined text-[#FF9AA2]">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-4">
+<div class="flex bg-white/80 p-1 rounded-2xl shadow-sm border-2 border-primary/10">
+<a class="flex flex-col items-center justify-center bg-primary text-white py-3 rounded-xl flex-1 bubbly-shadow" href="#">
+<p class="text-sm font-bold">Overall Ranking</p>
+</a>
+<a class="flex flex-col items-center justify-center text-primary/60 py-3 flex-1" href="#">
+<p class="text-sm font-bold">Family Members</p>
+</a>
+</div>
+</div>
+<div class="px-4 pt-12 pb-6 relative">
+<div class="flex items-end justify-center gap-2 h-[280px]">
+<div class="flex flex-col items-center flex-1">
+<div class="relative mb-2">
+<div class="floating size-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white">
+<img alt="2nd" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTHvccHoYiQWYnDUNMNVq-dphcTexqgNqp6CoB9O4EZy6TPuJTWI5EGvPdB3G8iy2erS-u3CqWr_plNZlYAZtmI7fV59xqiB1CNq1ieFC84GnJipm1aGI7y6WGuJ2aIBIcXppmbkX-8ZFLVdBkAZOy2kzCSnI3fyRa7KHfRcisa4PpS0INQqxjuzmaLymo_Bxt7vyMF7JPhpbYill7MwNp0dNdbrxRzjc1tJoQ9l3n4bPPFAzednbr4m17dbYVXYFfTcYOFDNc_3I"/>
+</div>
+<span class="absolute -top-4 -right-2 text-3xl">🥈</span>
+</div>
+<div class="podium-gradient-2 w-full h-24 rounded-t-2xl flex flex-col items-center justify-start pt-2 border-x-4 border-t-4 border-white">
+<span class="text-white text-3xl font-bold">2</span>
+<p class="text-white text-[10px] font-bold uppercase text-center px-1 leading-tight">Sunday Pancakes</p>
+</div>
+</div>
+<div class="flex flex-col items-center flex-1 -mt-8">
+<div class="relative mb-2">
+<div class="floating size-24 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white" style="animation-delay: -0.5s">
+<img alt="1st" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehCtFamcL2AxO3SKPIZAgF64-bF-x1a9xb7KYQH0D8MjS5UFLinhctzz3YKGiQ8EaU-vLsU3bUA9L64s4iCg4PGR2zGB5T_CrZ3ZwMphOGLfkvjTws_W4QWnQkHAXR-ylJUfnbNrSxCZ8JKN721plKyLxM53h7jFfxaJY4rP2ExZKzQhPL_1u_BGrPbRsiBomvgFrtj_XmibKzmfKodzqQaicXbWHOm29tLlTysusLxt5rOjIyp1E41Egcee9CObpndRq7wcfbmk"/>
+</div>
+<span class="absolute -top-6 -left-2 text-4xl rotate-[-15deg]">👑</span>
+<span class="absolute -top-4 -right-2 text-3xl">🥇</span>
+</div>
+<div class="podium-gradient-1 w-full h-36 rounded-t-2xl flex flex-col items-center justify-start pt-2 border-x-4 border-t-4 border-white relative">
+<span class="text-white text-4xl font-bold">1</span>
+<p class="text-white text-xs font-bold uppercase text-center px-1 leading-tight">Mom's Roast Chicken</p>
+<div class="absolute -bottom-2 text-2xl">✨</div>
+</div>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="relative mb-2">
+<div class="floating size-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white" style="animation-delay: -1s">
+<img alt="3rd" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYx0_RSJ4lqUTbdFNQCxlgnRS3Nyqs7ERVTuCsrDR_MlmlEu73e71av7P-WpTdSfAwTX9aLnC7XF6wQA8AL6yg4PwcnoU0F0lqXxVOBzQhr-rlHD1-3_wgf60NY1w5UUSEYMlckpbOVSmrOlwwD7pOfK43B5OXL8Uw7C440KgddMoP4xv6VmwJxoXJNKyAGKTnkmVj4BAdQow8My3haxwRIq-Ztw6I_VueoNW_dc6_saiO8rFCWnF6y41Wjro5DoiqYz2IRhCmUVE"/>
+</div>
+<span class="absolute -top-4 -right-2 text-3xl">🥉</span>
+</div>
+<div class="podium-gradient-3 w-full h-20 rounded-t-2xl flex flex-col items-center justify-start pt-2 border-x-4 border-t-4 border-white">
+<span class="text-white text-2xl font-bold">3</span>
+<p class="text-white text-[10px] font-bold uppercase text-center px-1 leading-tight">Beef Stew</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-around px-8 -mt-4 mb-4">
+<div class="text-4xl floating" style="animation-delay: 0.2s">🐣</div>
+<div class="text-4xl floating" style="animation-delay: 0.8s">🐱</div>
+<div class="text-4xl floating" style="animation-delay: 0.5s">🐰</div>
+</div>
+<div class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<h3 class="text-[#5D4037] text-xl font-bold">The Tasty List</h3>
+</div>
+<div class="flex flex-col px-4 gap-4 pb-32">
+<div class="flex items-center gap-4 bg-white/90 p-4 rounded-2xl shadow-sm border-2 border-kawaii-pink/20 relative">
+<div class="absolute -top-2 -left-2 bg-kawaii-yellow rounded-full size-8 flex items-center justify-center shadow-md border-2 border-white text-lg">👑</div>
+<div class="text-primary font-bold text-xl w-6">1</div>
+<div class="size-16 rounded-2xl bg-cover bg-center shrink-0 border-2 border-white shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDehCtFamcL2AxO3SKPIZAgF64-bF-x1a9xb7KYQH0D8MjS5UFLinhctzz3YKGiQ8EaU-vLsU3bUA9L64s4iCg4PGR2zGB5T_CrZ3ZwMphOGLfkvjTws_W4QWnQkHAXR-ylJUfnbNrSxCZ8JKN721plKyLxM53h7jFfxaJY4rP2ExZKzQhPL_1u_BGrPbRsiBomvgFrtj_XmibKzmfKodzqQaicXbWHOm29tLlTysusLxt5rOjIyp1E41Egcee9CObpndRq7wcfbmk");'></div>
+<div class="flex-1">
+<h4 class="text-[#5D4037] font-bold text-lg">Mom's Roast Chicken</h4>
+<div class="flex items-center gap-1">
+<span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+<span class="text-[#9a6c4c] text-xs font-medium ml-1">20 cooks</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/80 p-4 rounded-2xl shadow-sm border border-primary/5">
+<div class="text-primary/60 font-bold text-xl w-6">4</div>
+<div class="size-16 rounded-2xl bg-cover bg-center shrink-0 border-2 border-white shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsHDWgRMOrQtSJNfcIPsw-tlnv5BHTAEDVUc3ySegk5iLDfo0ZheMfRvutb19ffzfCNzEpU7u9VXVKje_P_1AsmO3Z8K0qIwhW1LOeVlYsovDTWNtAZ1a50-TMhjRrSfeAPp2nRdJ5zw4M30rlYIKbGWY5t-Wj4SxHjP4sYHgFBd3xxnDRqvlFtKoFtMAh6Ddxzx026ScV9RTFZdPRINvh0OFuI9LQGiyUNBec4wL1Nj3EdCqbLvhOd6u1R5a8yO3xUUxPc6l3ZyU");'></div>
+<div class="flex-1">
+<h4 class="text-[#5D4037] font-bold text-base">Taco Tuesday Night</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="text-[#5D4037] text-sm font-bold">4.9</span>
+<span class="text-[#9a6c4c] text-[11px] ml-2 bg-secondary/30 px-2 py-0.5 rounded-full">12 times</span>
+</div>
+</div>
+<div class="flex flex-col items-center bg-kawaii-pink/10 p-2 rounded-xl">
+<span class="material-symbols-outlined text-primary text-xl">favorite</span>
+<span class="text-[10px] font-bold text-primary">24</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/80 p-4 rounded-2xl shadow-sm border border-primary/5">
+<div class="text-primary/60 font-bold text-xl w-6">5</div>
+<div class="size-16 rounded-2xl bg-cover bg-center shrink-0 border-2 border-white shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDX5k5vdooaVLKBgaJZt2DEo67sr8iW0_qwmjh5z92TLvtI-jp3S8EOlCy_UGAFJ-fGZbIE-kKrgf8FNjDPvMUNeCmUtQth_n66A405QKo6BqUgwy1IuozlIA-_Nv6Ue7dFoO9JQqAYlunoKAcxNZJb2rb1wsn_nJ6AYip_lyLLHJqodDwqXZDiVoqU3Hy-EvebyzCAMK2dYQWGsaIPAMqj9QpkNCCzwjprNaBMC3E7qYuhOxu9n9U3f_AVE0GZ19qHDaaKQZyx7jY");'></div>
+<div class="flex-1">
+<h4 class="text-[#5D4037] font-bold text-base">Grandma's Meatballs</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="text-[#5D4037] text-sm font-bold">4.8</span>
+<span class="text-[#9a6c4c] text-[11px] ml-2 bg-secondary/30 px-2 py-0.5 rounded-full">8 times</span>
+</div>
+</div>
+<div class="flex flex-col items-center bg-kawaii-pink/10 p-2 rounded-xl">
+<span class="material-symbols-outlined text-primary text-xl">favorite</span>
+<span class="text-[10px] font-bold text-primary">18</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/80 p-4 rounded-2xl shadow-sm border border-primary/5">
+<div class="text-primary/60 font-bold text-xl w-6">6</div>
+<div class="size-16 rounded-2xl bg-cover bg-center shrink-0 border-2 border-white shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD07sRE1ktEjYP7oBV3B4jz2BGoGkgGr0tFNzKXyYef39cJcuyF56NI12oNaETZ7TkGR3825Rk64oHOuxL-0U6bV_jeodCCioIwmxNcFQ-u2N19_n_rQKF9hWnBwbEoxLrfr83usOBRXrF4imV12qsO46IyiNFo1_lcp0YHDLkfTkCEqdrUZtmE2hGBRDFYIg8wNtphPds0RE9G8C9NnmmcgRvyCmjUSmhQ2s75j5gf7eAddFvyzkmnFEj9oT8MHY6fKgiU3qMyNvE");'></div>
+<div class="flex-1">
+<h4 class="text-[#5D4037] font-bold text-base">Creamy Fettuccine</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="text-[#5D4037] text-sm font-bold">4.7</span>
+<span class="text-[#9a6c4c] text-[11px] ml-2 bg-secondary/30 px-2 py-0.5 rounded-full">15 times</span>
+</div>
+</div>
+<div class="flex flex-col items-center bg-kawaii-pink/10 p-2 rounded-xl">
+<span class="material-symbols-outlined text-primary text-xl">favorite</span>
+<span class="text-[10px] font-bold text-primary">16</span>
+</div>
+</div>
+</div>
+<div class="fixed bottom-28 right-6 z-30 max-w-[430px]">
+<button class="flex items-center justify-center rounded-full h-14 w-14 bg-primary text-white shadow-[0_4px_15px_rgba(255,154,162,0.4)] border-4 border-white hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl font-bold">add</span>
+</button>
+</div>
+<nav class="fixed bottom-0 w-full max-w-[430px] flex border-t border-pink-50 bg-white/95 backdrop-blur-md px-2 pb-8 pt-3 z-20">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<p class="text-xs font-bold font-handwriting">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">photo_library</span>
+<p class="text-xs font-bold font-handwriting">Gallery</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">add_circle</span>
+<p class="text-xs font-bold font-handwriting">Add</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">category</span>
+<p class="text-xs font-bold font-handwriting">Category</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<p class="text-xs font-bold font-handwriting">Ranking</p>
+</a>
+</nav>
+<div class="h-20"></div>
+</div>
+
+</body></html> 

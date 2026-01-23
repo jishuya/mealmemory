@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MealMemory - Gallery Grid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Quicksand:wght@400;500;600;700&amp;family=Short+Stack&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF9AA2",
+                        "secondary": "#FFDAC1",
+                        "accent": "#B5EAD7",
+                        "pastel-blue": "#C7CEEA",
+                        "pastel-purple": "#E2F0CB",
+                        "background-light": "#FFF9F5",
+                        "paper": "#fdfaf1",
+                        "soft-brown": "#5D4037",
+                    },
+                    fontFamily: {
+                        "display": ["Quicksand", "sans-serif"],
+                        "handwriting": ["Gaegu", "cursive"],
+                        "scrapbook": ["Short Stack", "cursive"]
+                    },
+                    borderRadius: {
+                        "sticker": "2.5rem",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .paper-texture {
+                background-color: #FFF9F5;
+                background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            }
+            .sticker-border {
+                @apply border-4 border-white shadow-[4px_4px_0px_rgba(0,0,0,0.05)];
+            }
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .custom-scrollbar::-webkit-scrollbar {
+                width: 8px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+                background: #FFF0F0;
+                border-radius: 10px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+                background: #FF9AA2;
+                border-radius: 10px;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: 5px;
+            }
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light text-soft-brown transition-colors duration-300">
+<div class="relative flex h-screen max-w-md mx-auto flex-col bg-background-light overflow-hidden shadow-2xl border-x border-pink-100">
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-20 border-b border-pink-50">
+<div class="flex items-center p-4 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center bg-pastel-blue rounded-full">
+<span class="material-symbols-outlined text-white">menu</span>
+</div>
+<div class="flex flex-col items-center">
+<h1 class="text-[#FF7480] text-2xl font-handwriting font-bold leading-none tracking-tight">MealMemory</h1>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-pink-300">Family Scrapbook</span>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-secondary/30">
+<span class="material-symbols-outlined text-[#FF9AA2]">favorite</span>
+</button>
+</div>
+</div>
+</header>
+
+<div class="absolute bottom-28 right-6 z-30">
+<button class="flex items-center justify-center rounded-full h-14 w-14 bg-primary text-white shadow-[0_4px_15px_rgba(255,154,162,0.4)] border-4 border-white hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl font-bold">add</span>
+</button>
+</div>
+<nav class="flex border-t border-pink-50 bg-white/95 backdrop-blur-md px-2 pb-8 pt-3 absolute bottom-0 left-0 right-0 z-20">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<p class="text-xs font-bold font-handwriting">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">photo_library</span>
+<p class="text-xs font-bold font-handwriting">Gallery</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">add_circle</span>
+<p class="text-xs font-bold font-handwriting">Add</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">category</span>
+<p class="text-xs font-bold font-handwriting">Category</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-zinc-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]">military_tech</span>
+<p class="text-xs font-bold font-handwriting">Ranking</p>
+</a>
+</nav>
+</div>
+
+</body></html>

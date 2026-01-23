@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Quicksand:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFB7CE",
+                        "soft-pink": "#FFF0F3",
+                        "kawaii-cream": "#FFFDF5",
+                        "kawaii-text": "#7C5C52",
+                        "accent-pink": "#FF8EAD"
+                    },
+                    fontFamily: {
+                        "display": ["Quicksand", "sans-serif"],
+                        "bubbly": ["Gaegu", "cursive"]
+                    }
+                },
+            },
+        }
+    </script>
+<title>MealMemory Splash Screen</title>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .floating {
+                animation: float 3s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-kawaii-cream font-display">
+<div class="relative flex h-screen w-full flex-col items-center justify-between overflow-hidden">
+<div class="h-14 w-full"></div>
+<div class="flex flex-col items-center justify-center flex-grow w-full px-6 gap-6">
+<div class="relative w-full max-w-[280px] aspect-square flex items-center justify-center">
+<div class="floating relative z-10 w-full aspect-square bg-center bg-no-repeat bg-contain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANN0szo5Yp8LS3w25NxafzBR8Iz6VCUbO0gFfLswtUCiGtUTjDJ4nFsX36oghqY7gYF09HBviy9omDkqmbEP_Z8d2NioySSwAoK9GioL8dfb5cBUiirxCOkQpr4w2zVW9TDem6MYNJVDNz27pv8xrNnAd30Yy4uUtC1hUukx58OYRD13lP_aB9z4BS2Qou6S7qLG68pZvGnjbxGZD4i5bKiEDSDAo_x53alaCxp_n2AXn4K4VYA0a2nC_daHK70HpXx7VBg9Q73tM"); mask-image: radial-gradient(circle, black 60%, transparent 100%); -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);'>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white/50 drop-shadow-lg fill-[1]">favorite</span>
+</div>
+</div>
+<div class="absolute w-48 h-48 bg-primary/20 blur-3xl rounded-full"></div>
+</div>
+<div class="flex flex-col items-center text-center mt-4">
+<h1 class="text-accent-pink font-bubbly text-[52px] font-bold leading-none tracking-tight">
+                    MealMemory
+                </h1>
+<h2 class="text-kawaii-text font-bubbly text-3xl font-bold mt-1 opacity-80">
+                    한끼추억
+                </h2>
+<div class="flex gap-2 mt-4">
+<span class="material-symbols-outlined text-primary fill-[1]">favorite</span>
+<p class="text-kawaii-text/70 text-base font-semibold italic">
+                        Cuddling your tasty memories
+                    </p>
+<span class="material-symbols-outlined text-primary fill-[1]">favorite</span>
+</div>
+</div>
+</div>
+<div class="w-full max-w-[240px] pb-20 flex flex-col gap-6">
+<div class="flex flex-col gap-3">
+<div class="flex justify-center items-center gap-1">
+<span class="material-symbols-outlined text-accent-pink text-sm">auto_awesome</span>
+<p class="text-kawaii-text/60 text-[10px] font-bold uppercase tracking-[0.2em]">
+                        Preparing Yumminess
+                    </p>
+<span class="material-symbols-outlined text-accent-pink text-sm">auto_awesome</span>
+</div>
+<div class="rounded-full bg-soft-pink h-3 w-full border-2 border-primary/20 overflow-hidden shadow-inner">
+<div class="h-full rounded-full bg-gradient-to-r from-primary to-accent-pink shadow-sm" style="width: 65%;"></div>
+</div>
+</div>
+<div class="flex justify-center items-center gap-4 text-primary/40">
+<span class="material-symbols-outlined text-2xl">soup_kitchen</span>
+<span class="material-symbols-outlined text-2xl">restaurant</span>
+<span class="material-symbols-outlined text-2xl">bakery_dining</span>
+</div>
+</div>
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-soft-pink rounded-full blur-3xl opacity-50"></div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-soft-pink rounded-full blur-3xl opacity-50"></div>
+</div>
+
+</body></html>

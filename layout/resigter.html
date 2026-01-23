@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MealMemory - Register New Recipe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF9EC4",
+                        "secondary": "#B4E4FF",
+                        "accent": "#FFD93D",
+                        "kawaii-green": "#C1E1C1",
+                        "kawaii-purple": "#DCD6F7",
+                        "soft-pink": "#FFD1E3"
+                    },
+                    fontFamily: {
+                        "display": ["Fredoka", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "bubble": "2rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            h1, h2, h3, h4, button {
+                font-family: 'Fredoka', sans-serif;
+            }
+        }
+        .pastel-gradient {
+            background: linear-gradient(135deg, #FFF5F7 0%, #F0F8FF 50%, #F5FFF5 100%);
+        }
+        .dark .pastel-gradient {
+            background: linear-gradient(135deg, #2D1B22 0%, #1A242B 50%, #1B2B1B 100%);
+        }
+        .bubbly-shadow {
+            box-shadow: 0 8px 25px -5px rgba(255, 158, 196, 0.5);
+        }
+        .section-card {
+            @apply bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md rounded-[2.5rem] p-6 mb-6 border-2 border-white dark:border-zinc-800 shadow-sm;
+        }
+        .input-soft {
+            @apply border-2 border-pink-50/50 bg-white/80 dark:bg-zinc-800/60 backdrop-blur-sm rounded-[1.2rem] focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-300;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pastel-gradient text-[#4A3F3F] dark:text-pink-50 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden max-w-md mx-auto border-x border-pink-100/30 dark:border-zinc-800 shadow-2xl">
+<header class="sticky top-0 z-50 flex items-center bg-white/60 dark:bg-black/40 backdrop-blur-md p-4 pb-3 justify-between">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center cursor-pointer bg-white dark:bg-zinc-800 rounded-full shadow-sm">
+<span class="material-symbols-outlined font-bold">close</span>
+</div>
+<h2 class="text-[#FF7EB3] text-xl font-bold leading-tight tracking-tight flex-1 text-center">New Diary Entry</h2>
+<div class="flex w-10 items-center justify-end">
+<span class="material-symbols-outlined text-primary text-2xl">help</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-40">
+<div class="px-5 pt-6">
+<div class="flex items-center gap-2 mb-4 px-2">
+<div class="bg-primary/20 p-2 rounded-xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">restaurant_menu</span>
+</div>
+<h3 class="text-xl font-bold text-gray-700 dark:text-pink-100">Recipe Info</h3>
+</div>
+<div class="section-card">
+<div class="relative w-full aspect-square mb-6 rounded-[2rem] border-4 border-dashed border-primary/30 dark:border-primary/20 bg-white/50 dark:bg-zinc-800/50 flex flex-col items-center justify-center overflow-hidden">
+<div class="flex flex-col items-center gap-2">
+<div class="bg-primary/20 p-5 rounded-full mb-1">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1">add_a_photo</span>
+</div>
+<p class="text-primary font-bold">Add Recipe Photo</p>
+<p class="text-gray-400 text-xs">Show us how it looks!</p>
+</div>
+<div class="absolute bottom-4 flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/30"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/30"></div>
+</div>
+</div>
+<div class="space-y-5">
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1">edit_note</span>
+<p class="text-gray-500 dark:text-pink-200 text-xs font-bold uppercase tracking-wider">Recipe Name</p>
+</label>
+<input class="input-soft h-12 px-5 text-base" placeholder="Grandma's Secret Pasta..." type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1">link</span>
+<p class="text-gray-500 dark:text-pink-200 text-xs font-bold uppercase tracking-wider">Source Link</p>
+</label>
+<input class="input-soft h-12 px-5 text-sm" placeholder="URL or Cookbook Name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-kawaii-green text-lg" style="font-variation-settings: 'FILL' 1">receipt_long</span>
+<p class="text-gray-500 dark:text-pink-200 text-xs font-bold uppercase tracking-wider">Instructions</p>
+</label>
+<textarea class="input-soft min-h-[120px] p-5 text-sm" placeholder="Step 1: Chop veggies with a smile..."></textarea>
+</div>
+</div>
+</div>
+</div>
+<div class="px-5 pt-2">
+<div class="flex items-center gap-2 mb-4 px-2">
+<div class="bg-accent/20 p-2 rounded-xl">
+<span class="material-symbols-outlined text-accent" style="font-variation-settings: 'FILL' 1">favorite</span>
+</div>
+<h3 class="text-xl font-bold text-gray-700 dark:text-pink-100">Share the Memory</h3>
+</div>
+<div class="section-card !bg-accent/10 dark:!bg-accent/5 !border-accent/20">
+<div class="space-y-6">
+<div class="flex flex-col items-center gap-3">
+<p class="text-gray-600 dark:text-pink-100 text-sm font-bold">Happiness Level</p>
+<div class="flex gap-2 p-3 bg-white/60 dark:bg-black/30 rounded-full shadow-inner">
+<span class="material-symbols-outlined text-accent text-3xl cursor-pointer" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-accent text-3xl cursor-pointer" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-accent text-3xl cursor-pointer" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-accent text-3xl cursor-pointer" style="font-variation-settings: 'FILL' 1">favorite</span>
+<span class="material-symbols-outlined text-accent/30 text-3xl cursor-pointer">favorite</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<p class="text-gray-600 dark:text-pink-100 text-center text-sm font-bold">Today's Table Moment</p>
+<div class="flex justify-center">
+<button class="group relative flex flex-col items-center justify-center w-32 h-32 rounded-[2rem] border-3 border-dashed border-accent/40 bg-white/80 dark:bg-zinc-800/80 hover:bg-white transition-colors">
+<div class="relative">
+<span class="material-symbols-outlined text-accent text-4xl" style="font-variation-settings: 'FILL' 1">video_camera_front</span>
+<div class="absolute -bottom-1 -right-1 bg-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-accent text-xl">mood</span>
+</div>
+</div>
+<span class="text-[10px] mt-2 font-bold text-accent uppercase tracking-tighter">Photo / Video</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-accent text-lg" style="font-variation-settings: 'FILL' 1">chat_bubble</span>
+<p class="text-gray-500 dark:text-pink-200 text-xs font-bold uppercase tracking-wider">How was the meal?</p>
+</label>
+<textarea class="input-soft !rounded-[1.5rem] min-h-[100px] p-4 text-sm italic border-accent/10" placeholder="The kids loved the sauce and helped wash the dishes..."></textarea>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-6 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border-t border-pink-100 dark:border-zinc-800 rounded-t-[3rem] z-[60]">
+<button class="flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-full h-16 px-4 bg-primary text-white text-xl font-bold tracking-wide bubbly-shadow hover:scale-[1.02] active:scale-95 transition-all">
+<span>Add to Memories!</span>
+<span class="material-symbols-outlined animate-pulse">auto_awesome</span>
+</button>
+</footer>
+</div>
+
+</body></html> 
